@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dhileep V – Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Dhileep V, a computer science undergraduate from Coimbatore. It lists internships, projects, skills, certifications and contact links, with a hero that switches between a design wireframe and code. Clean blue and yellow look with light and dark modes. Similar to a developer or UI/UX student resume site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f8;--surface:#ffffff;--ink:#14213d;--muted:#4a5878;--line:#c9d3e6;
+  --accent:#2f54eb;--accent-ink:#ffffff;--mark:#ffc857;--code-bg:#14213d;--code-ink:#dbe5ff;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f172a;--surface:#18223b;--ink:#e8eefc;--muted:#a3b1d1;--line:#2c3a5c;
+    --accent:#7d9bff;--accent-ink:#0f172a;--mark:#ffc857;--code-bg:#0a1020;--code-ink:#dbe5ff;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f172a;--surface:#18223b;--ink:#e8eefc;--muted:#a3b1d1;--line:#2c3a5c;
+  --accent:#7d9bff;--accent-ink:#0f172a;--mark:#ffc857;--code-bg:#0a1020;--code-ink:#dbe5ff;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px;flex-wrap:wrap}
+nav .logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;text-decoration:none;color:var(--ink)}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--accent)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding:56px 0 72px}
+.hero h1{font-size:clamp(46px,8vw,92px);font-weight:800;letter-spacing:-0.03em}
+.hero h1 span{display:block;font-size:clamp(22px,3.2vw,34px);font-weight:500;letter-spacing:-0.01em;margin-top:18px;line-height:1.25}
+.hero h1 mark{background:none;color:var(--accent)}
+.hero p{max-width:52ch;color:var(--muted);margin:22px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:12px;background:none;border:0;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.pane{padding:22px;min-height:300px}
+.pane[hidden]{display:none}
+.wf{display:grid;gap:10px}
+.wf div{border:2px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.wf .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;border:0}
+.wf .row div{min-height:70px}
+.wf .hd{background:var(--accent);border:0;color:var(--accent-ink);font-weight:600}
+.wf .note{border:0;padding:0;font-size:13px}
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);padding:22px;font-size:14px;line-height:1.7;overflow-x:auto;min-height:300px;font-family:ui-monospace,Menlo,Consolas,monospace}
+section{padding:64px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(30px,4.5vw,46px);margin-bottom:32px;letter-spacing:-0.02em}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about p{margin:0 0 14px;max-width:60ch}
+dl{margin:0;display:grid;gap:14px}
+dt{font-weight:700}
+dd{margin:0;color:var(--muted)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.skills .card{padding:22px}
+.skills h3{font-size:20px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14.5px}
+.timeline{list-style:none;margin:0;padding:0 0 0 26px;border-left:3px solid var(--accent)}
+.timeline li{position:relative;padding-bottom:34px}
+.timeline li::before{content:"";position:absolute;left:-36px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline h3{font-size:22px}
+.timeline .meta{color:var(--muted);font-size:15px;margin:4px 0 8px}
+.timeline p{margin:0;max-width:62ch}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.projects .card{padding:24px}
+.projects h3{font-size:22px;margin-bottom:8px}
+.projects .tools{color:var(--accent);font-weight:600;font-size:15px;margin:0 0 10px}
+.projects p{margin:0}
+.certs{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.certs li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.certs span{color:var(--muted)}
+.contact p{max-width:56ch;margin:0 0 22px}
+footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:760px){.hero,.about{grid-template-columns:1fr}.hero{padding-top:28px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main">
+  <a class="logo" href="#top">Dhileep V</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><button id="theme" type="button" aria-label="Switch colour theme">Theme</button></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <h1>Dhileep V<span>I design <mark>interfaces</mark> and build the code behind them.</span></h1>
+    <p>Computer Science and Engineering undergraduate in Coimbatore with four internships across UI/UX design and full stack development. I’m looking for a software development role where I can use both.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="card" aria-label="Design and code preview">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t1" aria-selected="true" aria-controls="p1">Design</button>
+      <button role="tab" id="t2" aria-selected="false" aria-controls="p2">Code</button>
+    </div>
+    <div class="pane" id="p1" role="tabpanel" aria-labelledby="t1">
+      <div class="wf">
+        <div class="hd">Header: logo, navigation</div>
+        <div>Hero: headline and call to action</div>
+        <div class="row"><div>Projects</div><div>Skills</div></div>
+        <div>Experience timeline</div>
+        <div class="note">A wireframe sketch, the way I start every project in Figma.</div>
+      </div>
+    </div>
+    <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden style="padding:0">
+<pre><code>const dhileep = {
+  studying: "B.E. Computer Science, 2024-2028",
+  design:   ["Figma", "Adobe XD", "wireframing"],
+  code:     ["Java", "Python", "HTML", "CSS", "JavaScript"],
+  data:     ["Power BI", "Python libraries"],
+  cloud:    "AWS Cloud Practitioner Essentials",
+  lookingFor: "software development role"
+};</code></pre>
+    </div>
+  </div>
+</header>
+</div>
+
+<section id="about"><div class="wrap">
+  <h2>About me</h2>
+  <div class="about">
+    <div>
+      <p>I’m a second-year B.E. student at KPR Institute of Engineering and Technology. I started with UI/UX design, learning user research, wireframing and usability testing, and moved into full stack development.</p>
+      <p>Alongside my degree I’ve completed a Diploma in Computer Networking and trained in Power BI, Python data science libraries and AWS cloud fundamentals.</p>
+    </div>
+    <dl>
+      <div><dt>B.E. Computer Science and Engineering</dt><dd>KPR Institute of Engineering and Technology, 2024–2028 (CGPA 6.8)</dd></div>
+      <div><dt>Diploma in Computer Networking</dt><dd>PSG Polytechnic College, 2025</dd></div>
+      <div><dt>SSLC (10th Standard)</dt><dd>N.M. Matric Higher Secondary School, 2022</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="card"><h3>Programming</h3><ul class="chips"><li>Java</li><li>Python</li></ul></div>
+    <div class="card"><h3>Web development</h3><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Full stack development</li></ul></div>
+    <div class="card"><h3>UI/UX design</h3><ul class="chips"><li>Figma</li><li>Adobe XD</li><li>Photoshop</li><li>Illustrator</li><li>Wireframing</li><li>Prototyping</li><li>Usability testing</li></ul></div>
+    <div class="card"><h3>Data, cloud and hardware</h3><ul class="chips"><li>Python data science libraries</li><li>Power BI</li><li>AWS Cloud Practitioner Essentials</li><li>Hardware troubleshooting</li></ul></div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <ol class="timeline">
+    <li><h3>Intern, Grace Laser Jet Technology</h3><div class="meta">Coimbatore · Jul 2026 – Aug 2026</div><p>Hands-on exposure to TV, laptop and desktop products, including specifications, hardware components and troubleshooting.</p></li>
+    <li><h3>Full Stack Development Intern, Ascentz Technologies</h3><div class="meta">Coimbatore · Jun 2026 – Jul 2026</div><p>Completed a one-month internship in full stack development.</p></li>
+    <li><h3>Full Stack Development with AI Intern, Virtual Softech</h3><div class="meta">Coimbatore · Dec 2025 – Jan 2026</div><p>A 16-day, frontend-focused internship in HTML, CSS and JavaScript, covering DOM manipulation and event handling. I built a registration web application.</p></li>
+    <li><h3>UI/UX Design Intern, App Innovation Technologies (P) Ltd</h3><div class="meta">Coimbatore · May 2024 – Jun 2024 (28 days)</div><p>Covered user research, personas, wireframing, prototyping and usability testing using Figma, Adobe XD, Photoshop and Illustrator.</p></li>
+  </ol>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="projects">
+    <article class="card"><h3>Interior design website UI/UX (“five guys”)</h3><p class="tools">Figma</p><p>Designed the UI/UX for an interior design website. I ran market and competitor analysis and user interviews, built wireframes and high-fidelity prototypes, and refined the design from usability testing.</p></article>
+    <article class="card"><h3>Registration form web application</h3><p class="tools">HTML, CSS, JavaScript</p><p>A registration form with dynamic add and delete task features, built with DOM manipulation and event handling.</p></article>
+    <article class="card"><h3>Personal portfolio webpage</h3><p class="tools">HTML, CSS</p><p>A portfolio site with navigation to Skills, Achievements and Info sections, styled with the CSS box model and positioning.</p></article>
+  </div>
+</div></section>
+
+<section id="certifications"><div class="wrap">
+  <h2>Certifications and achievements</h2>
+  <ul class="certs">
+    <li>Digital Transformation and Technological Innovation (Elite, 75%) <span>NPTEL, IIT Roorkee · Jul–Oct 2026</span></li>
+    <li>AWS Cloud Practitioner Essentials <span>AWS Training and Certification · Aug 2026</span></li>
+    <li>EF SET English Certificate (B1 Intermediate, 49/100) <span>Dec 2025</span></li>
+    <li>Java Programming (U21CSG04) <span>CodeTantra · Nov 2025</span></li>
+    <li>Python Libraries for Data Science <span>Simplilearn SkillUP · Oct 2025</span></li>
+    <li>Power BI for Beginners <span>Simplilearn SkillUP (Microsoft) · Aug 2025</span></li>
+    <li>Presented a paper and took part in the Squid Game event at AlgoRhythm ’26 <span>Intercollegiate fest, KPR College of Arts Science and Research · Feb 2026</span></li>
+  </ul>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p>I’m open to software development roles and internships. The quickest way to reach me is email.</p>
+  <div class="btns">
+    <a class="btn primary" href="mailto:dhileepdhileep811@gmail.com">dhileepdhileep811@gmail.com</a>
+    <a class="btn ghost" href="tel:+919677394799">9677394799</a>
+    <a class="btn ghost" href="https://github.com/dhileepdhileep811" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn ghost" href="https://linkedin.com/in/dhileep-v" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Dhileep V · Coimbatore, Tamil Nadu</div></footer>
+
+<script>
+(function(){
+  var tabs=[document.getElementById('t1'),document.getElementById('t2')];
+  var panes=[document.getElementById('p1'),document.getElementById('p2')];
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x,j){x.setAttribute('aria-selected',String(i===j));panes[j].hidden=(i!==j);});
+    });
+  });
+  var root=document.documentElement;
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+})();
+</script>
+</body>
+</html>
